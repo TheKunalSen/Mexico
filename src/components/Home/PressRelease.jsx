@@ -79,7 +79,7 @@ const PressRelease = () => {
   ];
 
   return (
-    <div className="bg-[#E8F4FF] py-[200px] flex flex-col items-center justify-center ">
+    <div className="bg-[#E8F4FF] py-[200px] flex flex-col items-center justify-center w-full">
       {/* Section Header */}
       <div className="text-center mb-6">
         <h3 className="text-[var(--secondaryheadingtext)] font-[500] text-[18px]">Spotlight & Announcement</h3>
