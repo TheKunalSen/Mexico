@@ -7,7 +7,7 @@ export default function App() {
   const { theme, setTheme } = useTheme();
 
   return (
- <div className="min-h-screen flex items-center justify-center p-6 text-[var(--textcolor)] bg-[var(--bgcolor)] transition-colors">
+ <div className=" transition-colors">
   <HomePage />
 </div>
 
