@@ -1,3 +1,4 @@
+import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
 
 const HomePage = () => {
@@ -7,12 +8,13 @@ const HomePage = () => {
 
 
 
-        <div className="" onClick={()=>{
+        {/* <div className="" onClick={()=>{
             setTheme("light")
         }}>light</div>
         <div className="" onClick={()=>{
             setTheme("dark")
-        }}>dark</div>
+        }}>dark</div> */}
+        <Welcome/>
 
     </div>
   )
