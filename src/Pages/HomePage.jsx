@@ -2,7 +2,7 @@ import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
 
 const HomePage = () => {
-    const { theme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   return (
     <div>
 
@@ -17,6 +17,6 @@ const HomePage = () => {
         <Welcome/>
 
     </div>
-  )
-}
-export default HomePage
+  );
+};
+export default HomePage;
