@@ -1,4 +1,5 @@
-import Welcome from "../components/Home/Welcome";
+
+import News from "../components/Home/News";
 import { useTheme } from "../hooks/useTheme";
 
 const HomePage = () => {
@@ -14,7 +15,7 @@ const HomePage = () => {
         <div className="" onClick={()=>{
             setTheme("dark")
         }}>dark</div> */}
-        <Welcome/>
+        <News/>
 
     </div>
   );
