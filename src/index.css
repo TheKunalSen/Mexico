@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* optional: CSS variables for gradients that look good on white text */
+:root{
+  --bgcolor: #ffffff;  /* purple */
+  --textcolor:black;
+ 
+}
+
+/* dark mode variables override */
+.dark {
+  --bgcolor: #00026d; /* pink-ish */
+  --textcolor:white;
+}
+
+/* small global transition for theme changes */
+html {
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* utility for a button gradient background that maintains white text contrast */
+.btn-grad {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
