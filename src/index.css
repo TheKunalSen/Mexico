@@ -8,6 +8,9 @@
 :root{
   --bgcolor: #ffffff;  /* purple */
   --textcolor:black;
+  --mainheadingtext:#1C2B78;
+  --secondaryheadingtext:#008BF9;
+  --greytext:#666666;
  
 }
 
@@ -28,4 +31,24 @@ html {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+
+/* Hide scrollbar arrows & make it clean */
+.scrollbar-hide::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background-color: #1C2B78;
+  border-radius: 10px;
+}
+
+.scrollbar-hide::-webkit-scrollbar-button {
+  display: none; /* hides the up/down arrows */
+}
+
+.scrollbar-hide::-webkit-scrollbar-track {
+  background: #D9D9D9;
+  border-radius: 10px;
 }
