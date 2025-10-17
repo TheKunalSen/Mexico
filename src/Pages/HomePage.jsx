@@ -1,5 +1,7 @@
 import Footer from "../components/Footer";
 import AccordionSections from "../components/Home/AccordionSections";
+import EmbassyHeader from "../components/Home/EmbassyHeader";
+import EventsGallery from "../components/Home/EventsGallery";
 import Initiatives from "../components/Home/Initiatives";
 import News from "../components/Home/News";
 import OverlappingCarousel from "../components/Home/OverlappingCarousel";
@@ -32,15 +34,15 @@ const HomePage = () => {
       </div> */}
       {/* Stack your components here */}
       <div className="flex flex-col w-full justify-center align-middle items-center">
-     <OverlappingCarousel />
-        
-        <Welcome/>
-        <News/>
-   <AccordionSections />
-<Initiatives/>
-<PressRelease/>
-<Sponsors/>
-<Footer/>
+        <EmbassyHeader />
+        <OverlappingCarousel />
+        <Welcome />
+        <News />
+        <EventsGallery />
+        <Initiatives />
+        <PressRelease />
+        <Sponsors />
+        <Footer />
       </div>
     </div>
   );
