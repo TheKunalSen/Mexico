@@ -38,6 +38,166 @@ export default function News() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
+  i18n.use(initReactI18next).init({
+    resources: {
+      en: {
+        translation: {
+          news: {
+            headingSmall: "Spotlight & Announcement",
+            headingMain: "News and Events",
+            spotlight: "Spotlight",
+            viewMore: "View More",
+            importantLinks: "Important Links",
+            newsletterSocial: "Newsletter and Social Media",
+            newsletter: "Newsletter",
+            facebook: "Facebook",
+            twitter: "Twitter",
+            emergency: "EMERGENCY CONTACT",
+            distressNote: "Only for Indian nationals in distress",
+            noGeneralQueries: "(NOT for general consular queries)",
+            spotlightItems: [
+              "Notification",
+              "Caution: Fake/ fraudulent Indian e-Visa websites",
+              "Fraudulent calls received by Indian nationals in México",
+              "Advisory to Indian Nationals in Mexico and Belize",
+              "Important advisory for Indian citizens traveling to Mexico without proper documentation 25 May 2025",
+              "Migration laws of Mexico",
+              "Advisory on overcharging by agents for overseas recruitment, offering fake overseas jobs and illegal recruitment"
+            ],
+            importantLinksList: [
+              "Registration of NRIs/PIOs/OCIs",
+              "Feedback",
+              "Right to Information",
+              "Press Releases",
+              "List of Holidays",
+              "Tenders",
+              "Events & Photo Gallery",
+              "Publications"
+            ]
+          }
+        }
+      },
+
+      hi: {
+        translation: {
+          news: {
+            headingSmall: "विशेष और घोषणा",
+            headingMain: "समाचार और कार्यक्रम",
+            spotlight: "मुख्य आकर्षण",
+            viewMore: "और देखें",
+            importantLinks: "महत्वपूर्ण लिंक",
+            newsletterSocial: "न्यूज़लेटर और सोशल मीडिया",
+            newsletter: "न्यूज़लेटर",
+            facebook: "फेसबुक",
+            twitter: "ट्विटर",
+            emergency: "आपातकालीन संपर्क",
+            distressNote: "संकट में फंसे भारतीय नागरिकों के लिए ही",
+            noGeneralQueries: "(सामान्य वाणिज्यिक प्रश्नों के लिए नहीं)",
+            spotlightItems: [
+              "सूचना",
+              "चेतावनी: नकली भारतीय ई-वीजा वेबसाइटें",
+              "मेक्सिको में भारतीय नागरिकों को प्राप्त धोखाधड़ी कॉल",
+              "मेक्सिको और बेलीज में भारतीय नागरिकों के लिए परामर्श",
+              "महत्वपूर्ण परामर्श: बिना उचित दस्तावेज़ों के मेक्सिको जाने वाले भारतीय नागरिकों के लिए (25 मई 2025)",
+              "मेक्सिको के प्रवासन कानून",
+              "विदेशी भर्ती एजेंटों द्वारा अधिक शुल्क और नकली नौकरियों की पेशकश पर चेतावनी"
+            ],
+            importantLinksList: [
+              "एनआरआई/पीआईओ/ओसीआई पंजीकरण",
+              "प्रतिक्रिया",
+              "सूचना का अधिकार",
+              "प्रेस विज्ञप्तियाँ",
+              "अवकाश सूची",
+              "निविदाएँ",
+              "कार्यक्रम और फोटो गैलरी",
+              "प्रकाशन"
+            ]
+          }
+        }
+      },
+
+      es: {
+        translation: {
+          news: {
+            headingSmall: "Destacado y Anuncios",
+            headingMain: "Noticias y Eventos",
+            spotlight: "Destacado",
+            viewMore: "Ver más",
+            importantLinks: "Enlaces importantes",
+            newsletterSocial: "Boletín y redes sociales",
+            newsletter: "Boletín",
+            facebook: "Facebook",
+            twitter: "Twitter",
+            emergency: "CONTACTO DE EMERGENCIA",
+            distressNote: "Solo para ciudadanos indios en situación de emergencia",
+            noGeneralQueries: "(NO para consultas consulares generales)",
+            spotlightItems: [
+              "Notificación",
+              "Precaución: sitios web fraudulentos de e-Visa india",
+              "Llamadas fraudulentas recibidas por ciudadanos indios en México",
+              "Aviso para ciudadanos indios en México y Belice",
+              "Aviso importante para los ciudadanos indios que viajan a México sin documentación adecuada (25 mayo 2025)",
+              "Leyes de migración de México",
+              "Aviso sobre el cobro excesivo de agentes por reclutamiento en el extranjero, ofertas falsas y reclutamiento ilegal"
+            ],
+            importantLinksList: [
+              "Registro de NRIs/PIOs/OCIs",
+              "Comentarios",
+              "Derecho a la información",
+              "Comunicados de prensa",
+              "Lista de días festivos",
+              "Licitaciones",
+              "Eventos y galería de fotos",
+              "Publicaciones"
+            ]
+          }
+        }
+      },
+
+      fr: {
+        translation: {
+          news: {
+            headingSmall: "Mise en avant et annonces",
+            headingMain: "Actualités et événements",
+            spotlight: "En vedette",
+            viewMore: "Voir plus",
+            importantLinks: "Liens importants",
+            newsletterSocial: "Bulletin et réseaux sociaux",
+            newsletter: "Bulletin",
+            facebook: "Facebook",
+            twitter: "Twitter",
+            emergency: "CONTACT D'URGENCE",
+            distressNote: "Uniquement pour les ressortissants indiens en détresse",
+            noGeneralQueries: "(PAS pour les demandes consulaires générales)",
+            spotlightItems: [
+              "Notification",
+              "Avertissement : sites Web frauduleux de e-Visa indienne",
+              "Appels frauduleux reçus par des ressortissants indiens au Mexique",
+              "Avis aux ressortissants indiens au Mexique et au Belize",
+              "Avis important pour les citoyens indiens voyageant au Mexique sans documentation appropriée (25 mai 2025)",
+              "Lois sur la migration au Mexique",
+              "Avertissement concernant les agents surfacturant les recrutements à l'étranger ou proposant de faux emplois"
+            ],
+            importantLinksList: [
+              "Enregistrement des NRIs/PIOs/OCIs",
+              "Commentaires",
+              "Droit à l'information",
+              "Communiqués de presse",
+              "Liste des jours fériés",
+              "Appels d'offres",
+              "Événements et galerie photo",
+              "Publications"
+            ]
+          }
+        }
+      }
+    },
+    lng: "en",
+    fallbackLng: "en",
+    interpolation: { escapeValue: false }
+  });
+
+
   return (
     <div className="min-h-screen bg-blue-50 py-12 px-4">
       <div className="max-w-7xl mx-auto">
@@ -64,7 +224,7 @@ export default function News() {
                     alt={slides[currentSlide].title}
                     className="w-full h-full object-cover"
                   />
-                  
+
                   {/* Overlay bar at bottom */}
                   <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-black/60 px-6 py-4">
                     <h4 className="text-white text-lg font-medium flex-1">{slides[currentSlide].title}</h4>

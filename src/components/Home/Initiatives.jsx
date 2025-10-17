@@ -36,6 +36,117 @@ const InitiativeCard = ({ image, title, description, link }) => {
   );
 };
 const Initiatives = () => {
+
+  i18n.use(initReactI18next).init({
+    resources: {
+      en: {
+        translation: {
+          moreDevelopmentEndeavours: "More Development Endeavours",
+          indianGovernmentInitiatives: "Indian Government Initiatives",
+          initiatives: {
+            makeInIndia: {
+              title: "Make in India",
+              desc: "This initiative was introduced to encourage multinational and national companies to manufacture their products."
+            },
+            mannKiBaat: {
+              title: "Mann Ki Baat",
+              desc: "My dear countrymen, Namaskar. Today as I speak to you in 'Mann ki Baat', there is a deep anguish in my heart."
+            },
+            harGharTiranga: {
+              title: "Har Ghar Tiranga",
+              desc: "‘Har Ghar Tiranga’ is a campaign that started under the aegis of Azadi Ka Amrit Mahotsav to encourage people to bring the flag home."
+            },
+            upTradeShow: {
+              title: "UP International Trade Show",
+              desc: "The UP International Trade Show 2025 is the flagship B2B and B2C event of the Uttar Pradesh Government."
+            },
+            readMore: "Read More"
+          }
+        }
+      },
+      hi: {
+        translation: {
+          moreDevelopmentEndeavours: "अधिक विकास पहल",
+          indianGovernmentInitiatives: "भारतीय सरकारी पहल",
+          initiatives: {
+            makeInIndia: {
+              title: "मेक इन इंडिया",
+              desc: "इस पहल की शुरुआत बहुराष्ट्रीय और राष्ट्रीय कंपनियों को भारत में अपने उत्पादों का निर्माण करने के लिए प्रोत्साहित करने हेतु की गई थी।"
+            },
+            mannKiBaat: {
+              title: "मन की बात",
+              desc: "मेरे प्यारे देशवासियों, नमस्कार। आज जब मैं आपसे ‘मन की बात’ कर रहा हूं, मेरे मन में गहरी वेदना है।"
+            },
+            harGharTiranga: {
+              title: "हर घर तिरंगा",
+              desc: "‘हर घर तिरंगा’ अभियान आज़ादी का अमृत महोत्सव के तहत लोगों को अपने घरों में तिरंगा फहराने के लिए प्रेरित करने के लिए शुरू किया गया था।"
+            },
+            upTradeShow: {
+              title: "उत्तर प्रदेश अंतरराष्ट्रीय व्यापार मेला",
+              desc: "उत्तर प्रदेश अंतरराष्ट्रीय व्यापार मेला 2025 राज्य सरकार का प्रमुख बी2बी और बी2सी कार्यक्रम है।"
+            },
+            readMore: "और पढ़ें"
+          }
+        }
+      },
+      es: {
+        translation: {
+          moreDevelopmentEndeavours: "Más Iniciativas de Desarrollo",
+          indianGovernmentInitiatives: "Iniciativas del Gobierno de la India",
+          initiatives: {
+            makeInIndia: {
+              title: "Make in India",
+              desc: "Esta iniciativa fue introducida para alentar a las empresas multinacionales y nacionales a fabricar sus productos."
+            },
+            mannKiBaat: {
+              title: "Mann Ki Baat",
+              desc: "Mis queridos compatriotas, Namaskar. Hoy, mientras hablo con ustedes en 'Mann Ki Baat', hay una profunda angustia en mi corazón."
+            },
+            harGharTiranga: {
+              title: "Har Ghar Tiranga",
+              desc: "‘Har Ghar Tiranga’ es una campaña iniciada bajo los auspicios de Azadi Ka Amrit Mahotsav para alentar a las personas a llevar la bandera a casa."
+            },
+            upTradeShow: {
+              title: "Feria Internacional de Comercio de UP",
+              desc: "La Feria Internacional de Comercio de UP 2025 es el evento insignia B2B y B2C del Gobierno de Uttar Pradesh."
+            },
+            readMore: "Leer más"
+          }
+        }
+      },
+      fr: {
+        translation: {
+          moreDevelopmentEndeavours: "Autres initiatives de développement",
+          indianGovernmentInitiatives: "Initiatives du gouvernement indien",
+          initiatives: {
+            makeInIndia: {
+              title: "Make in India",
+              desc: "Cette initiative a été lancée pour encourager les entreprises multinationales et nationales à fabriquer leurs produits en Inde."
+            },
+            mannKiBaat: {
+              title: "Mann Ki Baat",
+              desc: "Mes chers compatriotes, Namaskar. Aujourd'hui, alors que je m'adresse à vous dans 'Mann Ki Baat', il y a une profonde douleur dans mon cœur."
+            },
+            harGharTiranga: {
+              title: "Har Ghar Tiranga",
+              desc: "‘Har Ghar Tiranga’ est une campagne lancée sous les auspices de l’Azadi Ka Amrit Mahotsav pour encourager les gens à hisser le drapeau chez eux."
+            },
+            upTradeShow: {
+              title: "Salon international du commerce de l'UP",
+              desc: "Le salon international du commerce de l'UP 2025 est l'événement phare B2B et B2C du gouvernement de l'Uttar Pradesh."
+            },
+            readMore: "En savoir plus"
+          }
+        }
+      }
+    },
+    lng: "en",
+    fallbackLng: "en",
+    interpolation: { escapeValue: false }
+  });
+
+
+
   const initiatives = [
     {
       image: makein,

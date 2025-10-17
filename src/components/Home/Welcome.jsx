@@ -30,6 +30,112 @@ function Welcome() {
     },
   ];
 
+  i18n.use(initReactI18next).init({
+    resources: {
+      en: {
+        translation: {
+          // Section
+          welcomeTitle: "Welcome to the Embassy of India, Mexico City",
+          welcomeHeading: "WELCOME",
+          welcomeDescription:
+            "Welcome to the Embassy of India in Mexico! We are committed to serving Indian and Mexican citizens, businesses, and media by providing essential consular services, visa support, trade information, and cultural updates. Explore our website to access resources, stay informed, and connect with us effortlessly. Find the right services and information for citizens, visitors, and businesses at a glance.",
+
+          // Cards
+          card1Title: "For Indian Citizens",
+          card1Text:
+            "Passport, document attestation, and registration made simple and hassle-free.",
+          card1Btn: "Apply Now",
+
+          card2Title: "For Mexican Citizens",
+          card2Text:
+            "Apply for visas, discover tourism options, and study opportunities in India with clear guidance.",
+          card2Btn: "Plan Your Visit",
+
+          card3Title: "For Businesses / Media",
+          card3Text:
+            "Stay informed on trade opportunities, press releases, and cultural or business events.",
+          card3Btn: "Explore Opportunities",
+        },
+      },
+
+      es: {
+        translation: {
+          welcomeTitle: "Bienvenido a la Embajada de la India, Ciudad de México",
+          welcomeHeading: "BIENVENIDO",
+          welcomeDescription:
+            "¡Bienvenido a la Embajada de la India en México! Estamos comprometidos a servir a los ciudadanos indios y mexicanos, empresas y medios de comunicación brindando servicios consulares, apoyo de visado, información comercial y actualizaciones culturales. Explore nuestro sitio web para acceder a recursos, mantenerse informado y conectarse fácilmente con nosotros. Encuentre los servicios e información adecuados para ciudadanos, visitantes y empresas de un vistazo.",
+
+          card1Title: "Para ciudadanos indios",
+          card1Text:
+            "Pasaporte, legalización de documentos y registro de forma simple y sin complicaciones.",
+          card1Btn: "Solicitar ahora",
+
+          card2Title: "Para ciudadanos mexicanos",
+          card2Text:
+            "Solicite visados, descubra opciones turísticas y oportunidades de estudio en India con orientación clara.",
+          card2Btn: "Planifique su visita",
+
+          card3Title: "Para empresas / medios",
+          card3Text:
+            "Manténgase informado sobre oportunidades comerciales, comunicados de prensa y eventos culturales o empresariales.",
+          card3Btn: "Explorar oportunidades",
+        },
+      },
+
+      hi: {
+        translation: {
+          welcomeTitle: "भारत के दूतावास, मेक्सिको सिटी में आपका स्वागत है",
+          welcomeHeading: "स्वागत है",
+          welcomeDescription:
+            "मेक्सिको में भारत के दूतावास में आपका स्वागत है! हम भारतीय और मैक्सिकन नागरिकों, व्यवसायों और मीडिया की सेवा करने के लिए प्रतिबद्ध हैं, आवश्यक वाणिज्यिक सेवाएँ, वीज़ा सहायता, व्यापार जानकारी और सांस्कृतिक अपडेट प्रदान करते हैं। हमारे वेबसाइट का अन्वेषण करें, जानकारी प्राप्त करें और आसानी से हमसे जुड़ें। नागरिकों, आगंतुकों और व्यवसायों के लिए सही सेवाएँ और जानकारी एक नज़र में पाएं।",
+
+          card1Title: "भारतीय नागरिकों के लिए",
+          card1Text:
+            "पासपोर्ट, दस्तावेज़ सत्यापन और पंजीकरण को सरल और परेशानी मुक्त बनाया गया है।",
+          card1Btn: "अभी आवेदन करें",
+
+          card2Title: "मेक्सिकन नागरिकों के लिए",
+          card2Text:
+            "वीज़ा के लिए आवेदन करें, पर्यटन विकल्पों और भारत में अध्ययन के अवसरों की जानकारी प्राप्त करें।",
+          card2Btn: "अपनी यात्रा की योजना बनाएं",
+
+          card3Title: "व्यवसायों / मीडिया के लिए",
+          card3Text:
+            "व्यापार के अवसरों, प्रेस विज्ञप्तियों और सांस्कृतिक या व्यावसायिक आयोजनों से जुड़े रहें।",
+          card3Btn: "अवसर देखें",
+        },
+      },
+
+      fr: {
+        translation: {
+          welcomeTitle: "Bienvenue à l'Ambassade de l'Inde, Mexico",
+          welcomeHeading: "BIENVENUE",
+          welcomeDescription:
+            "Bienvenue à l'Ambassade de l'Inde au Mexique ! Nous nous engageons à servir les citoyens indiens et mexicains, les entreprises et les médias en fournissant des services consulaires essentiels, une assistance pour les visas, des informations commerciales et des mises à jour culturelles. Explorez notre site Web pour accéder aux ressources, rester informé et nous contacter facilement. Trouvez les services et informations adaptés pour les citoyens, les visiteurs et les entreprises en un coup d’œil.",
+
+          card1Title: "Pour les citoyens indiens",
+          card1Text:
+            "Passeport, authentification de documents et enregistrement simplifiés et sans tracas.",
+          card1Btn: "Postulez maintenant",
+
+          card2Title: "Pour les citoyens mexicains",
+          card2Text:
+            "Demandez un visa, découvrez des options touristiques et des opportunités d'études en Inde avec des conseils clairs.",
+          card2Btn: "Planifiez votre visite",
+
+          card3Title: "Pour les entreprises / médias",
+          card3Text:
+            "Restez informé des opportunités commerciales, des communiqués de presse et des événements culturels ou économiques.",
+          card3Btn: "Explorer les opportunités",
+        },
+      },
+    },
+    lng: "en",
+    fallbackLng: "en",
+    interpolation: { escapeValue: false },
+  });
+
+
   return (
     <section className="bg-white text-center py-8 sm:py-12 md:py-16 px-4 sm:px-6 overflow-hidden w-full">
       <div className="max-w-7xl mx-auto w-full">

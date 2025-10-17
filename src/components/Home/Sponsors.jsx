@@ -7,6 +7,10 @@ import s5 from "../../assets/Home/s5.png"
 import s6 from "../../assets/Home/s6.png"
 
 const Sponsors = () => {
+
+  
+
+
   return (
     <div className="flex justify-center items-center bg-white p-8 gap-8 flex-wrap ">
       <img src={s1} alt="Sponsor 1" className="h-16 mr-4" />
