@@ -10,13 +10,14 @@ import PressRelease from "../components/Home/PressRelease";
 import Sponsors from "../components/Home/Sponsors";
 import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import SpeechRecognition, {
   useSpeechRecognition,
 } from "react-speech-recognition";
 
 const HomePage = () => {
-  const { theme } = useTheme();
+const { theme } = useTheme();
+  const [timeoutId, setTimeoutId] = useState(null);
 
   const refs = {
     header: useRef(null),
@@ -38,95 +39,64 @@ const HomePage = () => {
   };
 
   const commandActions = [
-    {
-      keys: ["header", "top"],
-      ref: refs.header,
-      message: "Now showing the header section",
-    },
-    {
-      keys: ["hero", "carousel", "main"],
-      ref: refs.hero,
-      message: "Now showing the hero section",
-    },
-    {
-      keys: ["welcome"],
-      ref: refs.welcome,
-      message: "Now showing the welcome section",
-    },
+    { keys: ["header"], ref: refs.header, message: "Now showing the header section" },
+    { keys: ["hero", "carousel", "main"], ref: refs.hero, message: "Now showing the hero section" },
+    { keys: ["welcome"], ref: refs.welcome, message: "Now showing the welcome section" },
     { keys: ["news"], ref: refs.news, message: "Now showing the news section" },
-    {
-      keys: ["events"],
-      ref: refs.events,
-      message: "Now showing the events gallery",
-    },
-    {
-      keys: ["initiatives"],
-      ref: refs.initiatives,
-      message: "Now showing the initiatives section",
-    },
-    {
-      keys: ["press", "release"],
-      ref: refs.press,
-      message: "Now showing the press release section",
-    },
-    {
-      keys: ["sponsor"],
-      ref: refs.sponsors,
-      message: "Now showing the sponsors section",
-    },
-    {
-      keys: ["footer", "bottom"],
-      ref: refs.footer,
-      message: "Now showing the footer section",
-    },
+    { keys: ["events","event"], ref: refs.events, message: "Now showing the events gallery" },
+    { keys: ["initiatives","initiative"], ref: refs.initiatives, message: "Now showing the initiatives section" },
+    { keys: ["press", "release"], ref: refs.press, message: "Now showing the press release section" },
+    { keys: ["sponsors","sponsor"], ref: refs.sponsors, message: "Now showing the sponsors section" },
+    { keys: ["footer", "bottom"], ref: refs.footer, message: "Now showing the footer section" },
   ];
 
   const { transcript, listening, resetTranscript } = useSpeechRecognition();
 
   useEffect(() => {
     if (!SpeechRecognition.browserSupportsSpeechRecognition()) {
-      alert(
-        "Your browser does not support speech recognition. Please use Chrome or Edge."
-      );
+      alert("Your browser does not support speech recognition. Please use Chrome or Edge.");
     }
   }, []);
 
+  // 🎧 Handle recognized speech (after short delay)
   useEffect(() => {
     if (!transcript || transcript.trim() === "") return;
 
-    console.log("🎙️ You said:", transcript);
+    if (timeoutId) clearTimeout(timeoutId);
 
-    const lowerText = transcript.toLowerCase();
-    const matched = commandActions.find((action) =>
-      action.keys.some((key) => lowerText.includes(key))
-    );
+    // Wait 1 second after user stops talking before processing
+    const newTimeout = setTimeout(() => {
+      const lowerText = transcript.toLowerCase();
+      const matched = commandActions.find((action) =>
+        action.keys.some((key) => lowerText.includes(key))
+      );
 
-    if (matched && matched.ref.current) {
-      console.log("✅ Command recognized:", matched.keys.join(", "));
-      matched.ref.current.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-      speak(matched.message);
-    } else {
-      console.log("❌ No matching command found for:", transcript);
-      speak("Sorry, I didn’t understand that. Please try again.");
-    }
+      if (matched && matched.ref.current) {
+        matched.ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        speak(matched.message);
+      } else {
+        speak("Sorry, I didn’t understand that. Please try again.");
+      }
 
-    SpeechRecognition.stopListening();
+      SpeechRecognition.stopListening();
+    }, 1000); // 👈 waits 1s after last speech
+
+    setTimeoutId(newTimeout);
   }, [transcript]);
 
   const startListening = () => {
     resetTranscript();
-    console.log("🎧 Listening for one command...");
-    SpeechRecognition.startListening({ continuous: false, language: "en-IN" });
+    if (timeoutId) clearTimeout(timeoutId);
+    SpeechRecognition.startListening({
+      continuous: true, // keeps mic open during your phrase
+      language: "en-IN",
+    });
   };
 
   const stopListening = () => {
+    if (timeoutId) clearTimeout(timeoutId);
     SpeechRecognition.stopListening();
-    console.log("🛑 Stopped listening manually");
   };
-
   return (
     <div className="text-[var(--textcolor)] bg-[var(--bgcolor)] relative">
       <div className="flex flex-col w-full justify-center align-middle items-center">
