@@ -46,10 +46,10 @@ export default function EmbassyHeader() {
           <span className="text-gray-400 hidden lg:inline">|</span>
           <div className="flex items-center gap-1 md:gap-2">
             <span className="hidden md:inline">Text Size</span>
-            <span className="text-gray-400 hidden md:inline">—</span>
-            <button onClick={() => setFontSize(Math.max(12, fontSize - 2))} className="hover:text-gray-300 hidden sm:inline">A</button>
-            <button onClick={() => setFontSize(Math.min(20, fontSize + 2))} className="hover:text-gray-300 hidden sm:inline" style={{fontSize: '1.125rem'}}>A</button>
             <Minus size={14} className="cursor-pointer hover:text-gray-300" onClick={() => setFontSize(Math.max(12, fontSize - 2))} />
+            <button onClick={() => setFontSize(Math.max(12, fontSize - 2))} className="hover:text-gray-300 hidden sm:inline">A</button>
+            {/* <span className="text-gray-400 hidden md:inline">—</span> */}
+            <button onClick={() => setFontSize(Math.min(20, fontSize + 2))} className="hover:text-gray-300 hidden sm:inline" style={{fontSize: '1.125rem'}}>A</button>
             <Plus size={14} className="cursor-pointer hover:text-gray-300" onClick={() => setFontSize(Math.min(20, fontSize + 2))} />
           </div>
           <span className="text-gray-400 hidden md:inline">|</span>
