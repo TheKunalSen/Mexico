@@ -4,11 +4,11 @@ import ambasa from "../../assets/Ambassador.png"
 
 function Ambassador() {
   return (
-    <div className="">
+    <div className="my-20">
       <div className="max-w-6xl mx-auto ">
-        <div className="flex gap-10 items-center justify-center h-[500px]">
+        <div className="flex gap-10 items-center justify-between h-[500px] max-h-[700px]">
           {/* Left Card */}
-          <div className="bg-gradient-to-b from-blue-900 to-blue-800 rounded-3xl p-3 w-[700px] ">
+          <div className="bg-gradient-to-b from-blue-900 to-blue-800 rounded-3xl p-3 w-[900px] max-w-[1000px]">
             <div className="">
               <img 
                 src= {ambasa} 
@@ -34,9 +34,9 @@ function Ambassador() {
           </div>
 
           {/* Right Content */}
-          <div className="flex flex-col justify-between h-[100%] py-12  items-stretch">
+          <div className="flex flex-col justify-between h-full">
             <div>
-            <h1 className="text-4xl font-semibold text-[#1C2B78] mb-6 ">
+            <h1 className="text-4xl font-semibold text-[#1C2B78] mb-6">
               Ambassador of India to Mexico & High Commissioner of India to Belize
             </h1>
             

@@ -1,5 +1,6 @@
 import Footer from "../components/Footer";
 import AccordionSections from "../components/Home/AccordionSections";
+import Ambassador from "../components/Home/Ambassador";
 import EmbassyHeader from "../components/Home/EmbassyHeader";
 import EventsGallery from "../components/Home/EventsGallery";
 import Initiatives from "../components/Home/Initiatives";
@@ -140,6 +141,9 @@ const HomePage = () => {
         </div>
         <div ref={refs.news} className="news w-full">
           <News />
+        </div>
+        <div ref={refs.news} className="ambassador w-full">
+          <Ambassador />
         </div>
         <div ref={refs.events} className="events-gallery w-full">
           <EventsGallery />
