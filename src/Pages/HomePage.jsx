@@ -9,42 +9,176 @@ import PressRelease from "../components/Home/PressRelease";
 import Sponsors from "../components/Home/Sponsors";
 import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
+import React, { useEffect, useRef } from "react";
+import SpeechRecognition, {
+  useSpeechRecognition,
+} from "react-speech-recognition";
 
 const HomePage = () => {
-  const { theme, setTheme } = useTheme();
+  const { theme } = useTheme();
+
+  const refs = {
+    header: useRef(null),
+    hero: useRef(null),
+    welcome: useRef(null),
+    news: useRef(null),
+    events: useRef(null),
+    initiatives: useRef(null),
+    press: useRef(null),
+    sponsors: useRef(null),
+    footer: useRef(null),
+  };
+
+  const speak = (text) => {
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-IN";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  };
+
+  const commandActions = [
+    {
+      keys: ["header", "top"],
+      ref: refs.header,
+      message: "Now showing the header section",
+    },
+    {
+      keys: ["hero", "carousel", "main"],
+      ref: refs.hero,
+      message: "Now showing the hero section",
+    },
+    {
+      keys: ["welcome"],
+      ref: refs.welcome,
+      message: "Now showing the welcome section",
+    },
+    { keys: ["news"], ref: refs.news, message: "Now showing the news section" },
+    {
+      keys: ["events"],
+      ref: refs.events,
+      message: "Now showing the events gallery",
+    },
+    {
+      keys: ["initiatives"],
+      ref: refs.initiatives,
+      message: "Now showing the initiatives section",
+    },
+    {
+      keys: ["press", "release"],
+      ref: refs.press,
+      message: "Now showing the press release section",
+    },
+    {
+      keys: ["sponsor"],
+      ref: refs.sponsors,
+      message: "Now showing the sponsors section",
+    },
+    {
+      keys: ["footer", "bottom"],
+      ref: refs.footer,
+      message: "Now showing the footer section",
+    },
+  ];
+
+  const { transcript, listening, resetTranscript } = useSpeechRecognition();
+
+  useEffect(() => {
+    if (!SpeechRecognition.browserSupportsSpeechRecognition()) {
+      alert(
+        "Your browser does not support speech recognition. Please use Chrome or Edge."
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!transcript || transcript.trim() === "") return;
+
+    console.log("🎙️ You said:", transcript);
+
+    const lowerText = transcript.toLowerCase();
+    const matched = commandActions.find((action) =>
+      action.keys.some((key) => lowerText.includes(key))
+    );
+
+    if (matched && matched.ref.current) {
+      console.log("✅ Command recognized:", matched.keys.join(", "));
+      matched.ref.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      speak(matched.message);
+    } else {
+      console.log("❌ No matching command found for:", transcript);
+      speak("Sorry, I didn’t understand that. Please try again.");
+    }
+
+    SpeechRecognition.stopListening();
+  }, [transcript]);
+
+  const startListening = () => {
+    resetTranscript();
+    console.log("🎧 Listening for one command...");
+    SpeechRecognition.startListening({ continuous: false, language: "en-IN" });
+  };
+
+  const stopListening = () => {
+    SpeechRecognition.stopListening();
+    console.log("🛑 Stopped listening manually");
+  };
+
   return (
-    <div className="text-[var(--textcolor)] bg-[var(--bgcolor)]">
-      {/* <div className="flex">
-        <div
-          className=""
-          onClick={() => {
-            setTheme("light");
-          }}
-        >
-          light
-        </div>
-        <div
-          className=""
-          onClick={() => {
-            setTheme("dark");
-          }}
-        >
-          dark
-        </div>
-      </div> */}
-      {/* Stack your components here */}
+    <div className="text-[var(--textcolor)] bg-[var(--bgcolor)] relative">
       <div className="flex flex-col w-full justify-center align-middle items-center">
-        <EmbassyHeader />
-        <OverlappingCarousel />
-        <Welcome />
-        <News />
-        <EventsGallery />
-        <Initiatives />
-        <PressRelease />
-        <Sponsors />
-        <Footer />
+        <div ref={refs.header} className="header w-full">
+          <EmbassyHeader />
+        </div>
+        <div ref={refs.hero} className="herosection w-full">
+          <OverlappingCarousel />
+        </div>
+        <div ref={refs.welcome} className="welcome w-full">
+          <Welcome />
+        </div>
+        <div ref={refs.news} className="news w-full">
+          <News />
+        </div>
+        <div ref={refs.events} className="events-gallery w-full">
+          <EventsGallery />
+        </div>
+        <div ref={refs.initiatives} className="initiatives w-full">
+          <Initiatives />
+        </div>
+        <div ref={refs.press} className="press-release w-full">
+          <PressRelease />
+        </div>
+        <div ref={refs.sponsors} className="sponsors w-full">
+          <Sponsors />
+        </div>
+        <div ref={refs.footer} className="footer w-full">
+          <Footer />
+        </div>
+      </div>
+
+      <div className="fixed bottom-6 left-6 z-50 flex flex-col items-start">
+        <button
+          onClick={() => (listening ? stopListening() : startListening())}
+          className={`px-4 py-2 rounded-full shadow-lg text-white font-medium transition-all 
+            ${
+              listening
+                ? "bg-red-600 animate-pulse"
+                : "bg-blue-600 hover:bg-blue-700"
+            }`}
+        >
+          🎙️ {listening ? "Listening..." : "Speak to Navigate"}
+        </button>
+
+        {transcript && (
+          <p className="mt-2 text-xs text-gray-700 bg-white/80 px-3 py-1 rounded-md shadow">
+            Heard: {transcript}
+          </p>
+        )}
       </div>
     </div>
   );
 };
+
 export default HomePage;
