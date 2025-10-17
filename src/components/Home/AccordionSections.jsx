@@ -13,84 +13,9 @@ export default function AccordionSections() {
   const handleClick = (idx) => { setPrevExpanded(expanded); setExpanded(idx); };
   const getExpandedTransform = (idx) => { if (idx === expanded) return 'translateX(0)'; if (idx === prevExpanded) return expanded > prevExpanded ? 'translateX(-100%)' : 'translateX(100%)'; return 'translateX(0)'; };
   const getCollapsedTransform = (idx) => { if (idx === expanded) return 'translateX(0)'; if (idx === prevExpanded) return expanded > prevExpanded ? 'translateX(100%)' : 'translateX(-100%)'; const min = Math.min(prevExpanded, expanded); const max = Math.max(prevExpanded, expanded); if (idx > min && idx < max) return expanded > prevExpanded ? 'translateX(100%)' : 'translateX(-100%)'; return 'translateX(0)'; };
-
-  i18n.use(initReactI18next).init({
-    resources: {
-      en: {
-        translation: {
-          autonomousUni: 'Autonomous University of Guerrero',
-          autonomousUniSubtitle: 'Productive meeting with representatives of Autonomous University of Guerrero at the Embassy 01.10.2025',
-          itecDay: 'ITEC Day 2025',
-          itecDaySubtitle: 'Excepteur sint occaecat cupidatat non proident',
-          itecDayDesc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          studyTour: 'Study Tour at Mexico',
-          studyTourSubtitle: 'Ut enim ad minim veniam, quis nostrud exercitation',
-          studyTourDesc: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo.',
-          viksitRun: 'Viksit Bharat Run 2025',
-          viksitRunSubtitle: 'Sed ut perspiciatis unde omnis iste natus error sit',
-          viksitRunDesc: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore.',
-          viewMore: 'View More',
-          callToAction: 'Call to action'
-        }
-      },
-      es: {
-        translation: {
-          autonomousUni: 'Universidad Autónoma de Guerrero',
-          autonomousUniSubtitle: 'Reunión productiva con representantes de la Universidad Autónoma de Guerrero en la Embajada 01.10.2025',
-          itecDay: 'Día ITEC 2025',
-          itecDaySubtitle: 'Excepteur sint occaecat cupidatat non proident',
-          itecDayDesc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          studyTour: 'Gira de Estudio en México',
-          studyTourSubtitle: 'Ut enim ad minim veniam, quis nostrud exercitation',
-          studyTourDesc: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.',
-          viksitRun: 'Carrera Viksit Bharat 2025',
-          viksitRunSubtitle: 'Sed ut perspiciatis unde omnis iste natus error sit',
-          viksitRunDesc: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
-          viewMore: 'Ver más',
-          callToAction: 'Llamar a la acción'
-        }
-      },
-      hi: {
-        translation: {
-          autonomousUni: 'ग्युरेरो की स्वायत्त विश्वविद्यालय',
-          autonomousUniSubtitle: '01.10.2025 को दूतावास में ग्युरेरो की स्वायत्त विश्वविद्यालय के प्रतिनिधियों के साथ उपयोगी बैठक',
-          itecDay: 'आईटीईसी दिवस 2025',
-          itecDaySubtitle: 'एक्सेप्टर सिंट ओकैकेट क्यूपिडेट नॉन प्रोइडेंट',
-          itecDayDesc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          studyTour: 'मेक्सिको में अध्ययन दौरा',
-          studyTourSubtitle: 'Ut enim ad minim veniam, quis nostrud exercitation',
-          studyTourDesc: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
-          viksitRun: 'विकसित भारत रन 2025',
-          viksitRunSubtitle: 'Sed ut perspiciatis unde omnis iste natus error sit',
-          viksitRunDesc: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
-          viewMore: 'अधिक देखें',
-          callToAction: 'कार्रवाई के लिए कॉल करें'
-        }
-      },
-      fr: {
-        translation: {
-          autonomousUni: 'Université autonome du Guerrero',
-          autonomousUniSubtitle: 'Réunion productive avec les représentants de l’Université autonome du Guerrero à l’Ambassade 01.10.2025',
-          itecDay: 'Journée ITEC 2025',
-          itecDaySubtitle: 'Excepteur sint occaecat cupidatat non proident',
-          itecDayDesc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-          studyTour: 'Voyage d\'études au Mexique',
-          studyTourSubtitle: 'Ut enim ad minim veniam, quis nostrud exercitation',
-          studyTourDesc: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
-          viksitRun: 'Course Viksit Bharat 2025',
-          viksitRunSubtitle: 'Sed ut perspiciatis unde omnis iste natus error sit',
-          viksitRunDesc: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.',
-          viewMore: 'Voir plus',
-          callToAction: 'Appel à l\'action'
-        }
-      }
-    },
-    lng: 'en',
-    fallbackLng: 'en',
-    interpolation: { escapeValue: false }
-  });
-
-
+  
+  
+  
   return (
     <div style={{ width: '100%', maxWidth: '1200px', height: '500px', display: 'flex', marginLeft: '0' }} className=''>
       {sections.map((section, idx) => (
