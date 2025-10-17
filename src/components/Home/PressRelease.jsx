@@ -95,6 +95,7 @@ const PressRelease = () => {
               key={index}
               className="flex justify-between items-center border-b border-gray-100 pb-2"
             >
+              <a href="">
               <div className="flex items-center gap-2">
                 <span className="text-[#595656] text-[15px] font-[600]">{item.title}</span>
                 {item.pdf && (
@@ -107,7 +108,7 @@ const PressRelease = () => {
                 )}
                 
               </div>
-              
+              </a>
             </li>
           ))}
         </ul>
