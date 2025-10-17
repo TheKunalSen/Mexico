@@ -79,7 +79,8 @@ const PressRelease = () => {
   ];
 
   return (
-    <div className="bg-[#E8F4FF] py-[200px] flex flex-col items-center justify-center w-full">
+    <section className="bg-[#E8F4FF] py-[200px] flex flex-col items-center justify-center w-full"  aria-labelledby="press-release-heading"
+      aria-describedby="press-release-subtitle">
       {/* Section Header */}
       <div className="text-center mb-6">
         <h3 className="text-[var(--secondaryheadingtext)] font-[500] text-[18px]">Spotlight & Announcement</h3>
@@ -87,22 +88,28 @@ const PressRelease = () => {
       </div>
 
       {/* Scrollable Card */}
-      <div className=" overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.1)] rounded-[25px] p-12 bg-white md:w-[70%]">
-       <div className="w-[90%] md:w-[100%] bg-white  overflow-y-auto max-h-[400px] scrollbar-hide">
+      <div className=" overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.1)] rounded-[25px] p-12 bg-white md:w-[70%]"  role="region"
+        aria-label="List of recent press releases and announcements">
+       <div className="w-[90%] md:w-[100%] bg-white  overflow-y-auto max-h-[400px] scrollbar-hide" role="list"
+          tabIndex={0}
+          aria-label="Scrollable list of press releases">
         <ul className="space-y-4 text-gray-700 text-sm leading-relaxed">
           {releases.map((item, index) => (
             <li
               key={index}
               className="flex justify-between items-center border-b border-gray-100 pb-2"
+               role="listitem"
             >
-              <a href="">
+              <a href="" aria-label={`${item.title}${
+                    item.pdf ? ", PDF available" : ""
+                  }${item.new ? ", marked as new" : ""}`}>
               <div className="flex items-center gap-2">
                 <span className="text-[#595656] text-[15px] font-[600]">{item.title}</span>
                 {item.pdf && (
                   <img src={pdf} alt="" />
                 )}
                 {item.new && (
-                  <span className="bg-yellow-200 text-black text-xs font-semibold px-2 py-0.5 rounded">
+                  <span className="bg-yellow-200 text-black text-xs font-semibold px-2 py-0.5 rounded" aria-label="New press release">
                     NEW
                   </span>
                 )}
@@ -114,7 +121,7 @@ const PressRelease = () => {
         </ul>
       </div>
       </div>
-    </div>
+    </section>
   );
 };
 
