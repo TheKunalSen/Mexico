@@ -4,11 +4,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* optional: CSS variables for gradients that look good on white text */
-
-*{
+/* Remove default browser outline for all elements */
+* {
   outline: none;
 }
+
+/* Remove focus outline but keep focus-visible for keyboard navigation */
+*:focus {
+  outline: none;
+}
+
+/* Keep focus-visible for accessibility (keyboard users) - Tailwind will handle styling */
+*:focus-visible {
+  outline: none;
+}
+
+/* optional: CSS variables for gradients that look good on white text */
+
 :root{
   --bgcolor: #ffffff;
   --textcolor: black;
@@ -102,7 +114,6 @@ html {
   background-clip: text;
   color: transparent;
 }
-
 
 /* Hide scrollbar arrows & make it clean */
 .scrollbar-hide::-webkit-scrollbar {

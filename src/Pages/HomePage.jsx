@@ -11,6 +11,7 @@ import Sponsors from "../components/Home/Sponsors";
 import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
 import React, { useEffect, useRef, useState } from "react";
+// import '../index.css';
 import SpeechRecognition, {
   useSpeechRecognition,
 } from "react-speech-recognition";
