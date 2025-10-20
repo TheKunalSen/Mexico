@@ -3,6 +3,7 @@ import { Search, Send, Plus, Minus, Menu, X, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { useLang } from '../../context/LangContext';
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -17,7 +18,7 @@ i18n.use(initReactI18next).init({
 });
 
 export default function EmbassyHeader() {
-  const { t, i18n } = useTranslation();
+  const { lang, setLang, t } = useLang();
   const [searchText, setSearchText] = useState('');
   const [fontSize, setFontSize] = useState(16);
   const [isDark, setIsDark] = useState(false);
@@ -27,7 +28,7 @@ export default function EmbassyHeader() {
   useEffect(() => { document.documentElement.style.fontSize = `${fontSize}px`; }, [fontSize]);
   useEffect(() => { document.body.style.overflow = menuOpen ? 'hidden' : 'unset'; }, [menuOpen]);
 
-  const changeLang = (lng) => { i18n.changeLanguage(lng); setLangOpen(false); };
+  const changeLang = (lng) => { setLang(lng); setLangOpen(false); };
 
   return (
     <div className="w-full">
@@ -105,14 +106,12 @@ export default function EmbassyHeader() {
                 <div className="relative">
                   <button onClick={() => setLangOpen(!langOpen)} className="bg-black text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1 hover:bg-gray-800">
                     <Globe size={14} />
-                    {i18n.language.toUpperCase()}
+                    {lang.toUpperCase()}
                   </button>
                   {langOpen && (
                     <div className="absolute top-full mt-1 bg-white border border-gray-300 shadow-lg rounded z-50 w-32">
                       <button onClick={() => changeLang('en')} className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">English</button>
                       <button onClick={() => changeLang('es')} className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">Español</button>
-                      <button onClick={() => changeLang('hi')} className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">हिन्दी</button>
-                      <button onClick={() => changeLang('fr')} className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">Français</button>
                     </div>
                   )}
                 </div>
@@ -183,11 +182,9 @@ export default function EmbassyHeader() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-white text-sm">Language</span>
-                    <select onChange={(e) => changeLang(e.target.value)} value={i18n.language} className="bg-white/20 text-white px-3 py-1.5 rounded text-sm border border-white/30">
+                    <select onChange={(e) => changeLang(e.target.value)} value={lang} className="bg-white/20 text-white px-3 py-1.5 rounded text-sm border border-white/30">
                       <option value="en" className="bg-[#002B5B]">English</option>
                       <option value="es" className="bg-[#002B5B]">Español</option>
-                      <option value="hi" className="bg-[#002B5B]">हिन्दी</option>
-                      <option value="fr" className="bg-[#002B5B]">Français</option>
                     </select>
                   </div>
                 </div>

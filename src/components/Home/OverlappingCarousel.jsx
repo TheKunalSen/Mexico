@@ -83,13 +83,13 @@ export default function OverlappingCarousel() {
                     </div>
 
                     <div className="flex items-center gap-5 z-10 mb-10">
-                        <button
+                        {/* <button
                             onClick={prevSlide}
                             disabled={isTransitioning}
                             className="z-20 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <ChevronLeft className="w-6 h-6 text-gray-800" />
-                        </button>
+                        </button> */}
 
                 {visibleCards.map((card, idx) => (
                             <div
