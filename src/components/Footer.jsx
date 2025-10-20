@@ -62,7 +62,7 @@ const Footer = () => {
         {/* Footer Links Section */}
         <div className="flex flex-col justify-between w-full items-center">
           <div
-            className="flex justify-between w-full items-start"
+            className="flex justify-between w-full items-start flex-wrap"
             role="navigation"
             aria-label={t("footerNavAria")}
           >

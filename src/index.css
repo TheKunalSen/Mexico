@@ -5,6 +5,10 @@
 @tailwind utilities;
 
 /* optional: CSS variables for gradients that look good on white text */
+
+*{
+  outline: none;
+}
 :root{
   --bgcolor: #ffffff;
   --textcolor: black;
