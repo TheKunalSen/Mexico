@@ -6,18 +6,84 @@
 
 /* optional: CSS variables for gradients that look good on white text */
 :root{
-  --bgcolor: #ffffff;  /* purple */
-  --textcolor:black;
-  --mainheadingtext:#1C2B78;
-  --secondaryheadingtext:#008BF9;
-  --greytext:#666666;
- 
+  --bgcolor: #ffffff;
+  --textcolor: black;
+  --mainheadingtext: #1C2B78;
+  --secondaryheadingtext: #008BF9;
+  --greytext: #666666;
+  --welcomebg: #1C2B781A;
+  --descriptiontext: #1F1F1F;
+  --cardbtn-indian: #166DDB;
+  --cardbtn-mexican: #1D2C6A;
+  --cardbtn-business: #0F2B63;
+  
+  /* News page colors */
+  --news-bg: #EFF6FF;
+  --news-spotlight-header: #1E3A8A;
+  --news-spotlight-text: #1F2937;
+  --news-important-header: #3B82F6;
+  --news-newsletter-header: #1E3A8A;
+  --news-emergency-header: #DC2626;
+  --news-emergency-phone: #DC2626;
+  --news-card-bg: #ffffff;
+  --news-link-hover: #2563EB;
+  --news-bullet: #3B82F6;
+  --news-overlay-bg: rgba(0, 0, 0, 0.6);
+  --news-button-bg: #1E40AF;
+  --news-button-hover: #1E3A8A;
+  
+  /* Ambassador page colors */
+  --ambassador-card-gradient-start: #1E3A8A;
+  --ambassador-card-gradient-end: #1E40AF;
+  --ambassador-name-text: #ffffff;
+  --ambassador-title-text: #BFDBFE;
+  --ambassador-check-icon: #4ADE80;
+  --ambassador-button-bg: #ffffff;
+  --ambassador-button-text: #1E3A8A;
+  --ambassador-button-hover: #F3F4F6;
+  --ambassador-description-text: #374151;
+  --ambassador-viewmore-text: #2563EB;
 }
 
 /* dark mode variables override */
 .dark {
-  --bgcolor: #00026d; /* pink-ish */
-  --textcolor:white;
+  --bgcolor: #00026d;
+  --textcolor: white;
+  --mainheadingtext: #4A5FC1;
+  --secondaryheadingtext: #00A8FF;
+  --greytext: #AAAAAA;
+  --welcomebg: #FFFFFF1A;
+  --descriptiontext: #E0E0E0;
+  --cardbtn-indian: #2E7FE8;
+  --cardbtn-mexican: #3A4D8F;
+  --cardbtn-business: #1E4080;
+  
+  /* News page dark mode colors */
+  --news-bg: #00026d;
+  --news-spotlight-header: #2A4A9A;
+  --news-spotlight-text: #E5E7EB;
+  --news-important-header: #4A90E2;
+  --news-newsletter-header: #2A4A9A;
+  --news-emergency-header: #EF4444;
+  --news-emergency-phone: #F87171;
+  --news-card-bg: #1A1F4D;
+  --news-link-hover: #60A5FA;
+  --news-bullet: #60A5FA;
+  --news-overlay-bg: rgba(0, 0, 0, 0.7);
+  --news-button-bg: #3B5BBF;
+  --news-button-hover: #4A6BCF;
+  
+  /* Ambassador page dark mode colors */
+  --ambassador-card-gradient-start: #2A4A9A;
+  --ambassador-card-gradient-end: #3B5BBF;
+  --ambassador-name-text: #ffffff;
+  --ambassador-title-text: #93C5FD;
+  --ambassador-check-icon: #6EE7B7;
+  --ambassador-button-bg: #ffffff;
+  --ambassador-button-text: #1E3A8A;
+  --ambassador-button-hover: #E5E7EB;
+  --ambassador-description-text: #D1D5DB;
+  --ambassador-viewmore-text: #60A5FA;
 }
 
 /* small global transition for theme changes */
