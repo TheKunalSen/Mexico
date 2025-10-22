@@ -178,7 +178,7 @@ export default function EmbassyHeader() {
 
       {menuOpen && (
         <>
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setMenuOpen(false)} aria-hidden="true"></div>
+          <div className="fixed inset-0 backdrop-blur bg-opacity-50 z-40" onClick={() => setMenuOpen(false)} aria-hidden="true"></div>
           <aside ref={menuRef} className="fixed top-0 right-0 h-full w-80 bg-[#002B5B] shadow-2xl z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label={t("menu")}>
             <div className="p-6">
               <div className="flex items-center justify-between mb-8">
