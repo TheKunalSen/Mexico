@@ -18,7 +18,9 @@
 *:focus-visible {
   outline: none;
 }
-
+html {
+  scroll-behavior: smooth;
+}
 /* optional: CSS variables for gradients that look good on white text */
 
 :root{
