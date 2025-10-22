@@ -97,7 +97,7 @@ const PressRelease = () => {
         aria-label={t("pressListLabel")}
       >
         <div
-          className="w-[90%] md:w-[100%] bg-white overflow-y-auto max-h-[400px] scrollbar-hide"
+          className="w-[100%] md:w-[100%] bg-white overflow-y-auto max-h-[400px] scrollbar-hide"
           role="list"
           tabIndex={0}
           aria-label={t("scrollablePressList")}

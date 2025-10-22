@@ -23,21 +23,21 @@ const Footer = () => {
       <div className="flex pt-[200px] pb-[50px] w-[90%] bg-white rounded-[40px] shadow-[0_20px_30px_#4976E766] relative justify-center items-center px-[70px]">
         {/* Newsletter Section */}
         <section
-          className="flex w-[65%] bg-[#1C2B78] rounded-[24px] absolute top-[-60%] py-16"
+          className="flex md:w-[65%] xl:w-[65%] bg-[#1C2B78] rounded-[24px] w-[90%] absolute md:top-[-60%]  xl:top-[-60%] top-[-30%] py-16"
           aria-labelledby="newsletter-heading"
         >
-          <div className="flex w-full justify-between items-center px-[50px]">
-            <div className="flex w-[40%] relative justify-center items-center" aria-hidden="true">
+          <div className="flex w-full justify-between items-center px-[50px] ">
+            <div className=" w-[40%] relative justify-center items-center md:flex xl:flex hidden" aria-hidden="true">
               <img src={ft} alt="" className="scale-[1.2] absolute bottom-[-100px]" />
             </div>
 
-            <div className="flex flex-col w-[60%] justify-self-end self-end gap-4">
-              <h2 id="newsletter-heading" className="text-white font-[600] text-[34px]">
+            <div className="flex flex-col md:w-[60%] xl:w-[60%] justify-self-end self-end gap-4">
+              <h2 id="newsletter-heading" className="text-white font-[600] md:text-[34px] xl:text-[34px] text-[24px]">
                 {t("newsletterTitle")}
               </h2>
 
               <div className="flex" aria-label={t("newsletterFormAria")}>
-                <div className="flex border border-white rounded-[40px] h-[50px] w-[400px] mt-[20px]">
+                <div className="flex border border-white rounded-[40px] h-[50px] md:min-w-[400px] xl:min-w-[400px] mt-[20px]">
                   <input
                     type="text"
                     placeholder={t("newsletterPlaceholder")}
@@ -54,7 +54,7 @@ const Footer = () => {
                 </div>
               </div>
 
-              <p className="text-[14px] font[400] text-[#FFFFFF]">{t("newsletterDesc")}</p>
+              <p className="md:text-[14px] xl:text-[14px] font[400] text-[#FFFFFF] text-[10px]">{t("newsletterDesc")}</p>
             </div>
           </div>
         </section>
@@ -136,10 +136,10 @@ const Footer = () => {
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex w-full justify-between items-center pt-[30px] mt-[30px] border-t-[1px] border-[#DFDFDF]">
+          <div className="flex gap-4 md:flex-row xl:flex-row flex-col w-full justify-between items-center pt-[30px] mt-[30px] border-t-[1px] border-[#DFDFDF]">
             <div className="text-[#3A3A3A] text-[14px] font-[300]">{t("footerCopyright")}</div>
 
-            <div className="flex justify-center items-center gap-4 text-[#3A3A3A] text-[14px] font-[500]">
+            <div className="flex md:flex-row xl:flex-row flex-col justify-center items-center gap-4 text-[#3A3A3A] text-[14px] font-[500]">
               <a href="">{t("privacyPolicy")}</a>
               <a href="">{t("terms")}</a>
               <a href="">{t("legal")}</a>
