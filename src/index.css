@@ -31,6 +31,7 @@ html {
   --pressrelease:white;
   --mainheadingtext: #1C2B78;
   --secondaryheadingtext: #008BF9;
+  --headtextblue: #f3f6ff;
   --headerbgcolorreverse: #1C2B78;
   --greytext: #666666;
   --welcomebg: #1C2B781A;
@@ -76,7 +77,8 @@ html {
   --headerbgcolor: #002B5B;
   --headertextcolor: #FFFFFF;
   --pressrelease: #005eca;
-  --mainheadingtext: #607bf1;
+  --headtextblue: #e7e7ff;;
+  --mainheadingtext: #ebefff;
   --secondaryheadingtext: #00A8FF;
   --greytext: #AAAAAA;
   --welcomebg: #FFFFFF1A;
@@ -84,7 +86,7 @@ html {
   --cardbtn-indian: #2E7FE8;
   --cardbtn-mexican: #3A4D8F;
   --cardbtn-business: #1E4080;
-  --footerbgcolor: #174b94;
+  --footerbgcolor: #001631;
   
   /* News page dark mode colors */
   --news-bg: #00026d;

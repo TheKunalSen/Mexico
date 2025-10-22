@@ -106,8 +106,8 @@ useEffect(() => {
           <span className="text-gray-400 hidden md:inline" aria-hidden="true">|</span>
 
           <div className="flex items-center gap-1" role="group" aria-label={t("theme")}>
-            <button onClick={() => setIsDark(false)} className={`w-3 h-3 md:w-4 md:h-4 focus:outline-none focus:ring-2 focus:ring-white rounded ${!isDark ? "bg-white" : "bg-gray-600"}`} aria-label={t("lightTheme")} aria-pressed={!isDark}></button>
-            <button onClick={() => setIsDark(true)} className={`w-3 h-3 md:w-4 md:h-4 focus:outline-none focus:ring-2 focus:ring-white rounded ${isDark ? "bg-gray-800" : "bg-white border border-gray-400"}`} aria-label={t("darkTheme")} aria-pressed={isDark}></button>
+            <button onClick={() => setIsDark(false)} className={`w-3 h-3 md:w-4 md:h-4 focus:outline-none focus:ring-2 focus:ring-white rounded bg-white`} aria-label={t("lightTheme")} aria-pressed={!isDark}></button>
+            <button onClick={() => setIsDark(true)} className={`w-3 h-3 md:w-4 md:h-4 focus:outline-none focus:ring-2 focus:ring-white rounded bg-gray-800`} aria-label={t("darkTheme")} aria-pressed={isDark}></button>
           </div>
         </div>
       </div>

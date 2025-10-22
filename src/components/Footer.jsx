@@ -10,17 +10,18 @@ import x from "../assets/Home/x.png";
 import ln from "../assets/Home/ln.png";
 import at from "../assets/Home/at.png";
 import phone from "../assets/Home/phone.png";
+import { useTheme } from "../hooks/useTheme";
 
 const Footer = () => {
   const { t } = useLang();
-
+  const { theme, setTheme } = useTheme();
   return (
     <footer
       className="flex w-full justify-center items-center py-[70px] mt-[400px]"
       role="contentinfo"
       aria-label={t("footerAriaLabel")}
     >
-      <div className="flex pt-[200px] pb-[50px] w-[90%] bg-[var(--footerbgcolor)] rounded-[40px] shadow-[0_20px_30px_#4976E766] relative justify-center items-center px-[70px]">
+      <div className={`flex pt-[200px] pb-[50px] w-[90%] bg-[var(--footerbgcolor)] rounded-[40px] ${theme=== 'light' ? 'shadow-[0_20px_30px_#4976E766]' : ''} relative justify-center items-center px-[70px]`}>
         {/* Newsletter Section */}
         <section
           className="flex md:w-[65%] xl:w-[65%] bg-[#1C2B78] rounded-[24px] w-[90%] absolute md:top-[-60%]  xl:top-[-60%] top-[-30%] py-16"
@@ -37,9 +38,9 @@ const Footer = () => {
               </h2>
 
               <div className="flex" aria-label={t("newsletterFormAria")}>
-                <div className="flex border border-white rounded-[40px] h-[50px] md:min-w-[400px] xl:min-w-[400px] mt-[20px]">
+                <div className="flex border border-white rounded-[40px] h-[50px] w-[80%] md:min-w-[300px] xl:min-w-[300px] mt-[20px]">
                   <input
-                    type="text"
+                    type="email"
                     placeholder={t("newsletterPlaceholder")}
                     className="bg-transparent outline-none px-4 text-white w-[80%] rounded-l-[40px]"
                     aria-required="true"
