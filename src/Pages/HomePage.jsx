@@ -246,41 +246,41 @@ const HomePage = () => {
 
 
       {isOpen && (
-        <aside className="fixed bottom-24 right-8 w-96 h-[600px] bg-white rounded-2xl shadow-2xl z-50 flex flex-col border-4 border-[#1C2B78]" role="dialog" aria-label="Embassy Assistant Chat" aria-modal="true">
-          <header className="bg-[#1C2B78] text-white p-4 rounded-t-xl flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 via-white to-green-500 rounded-full flex items-center justify-center" role="img" aria-label="Embassy bot avatar">
-                <span className="text-xl" aria-hidden="true">🤖</span>
+        <aside className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 md:right-8 w-[calc(100vw-2rem)] sm:w-[28rem] md:w-96 h-[calc(100vh-10rem)] sm:h-[600px] max-h-[calc(100vh-10rem)] bg-white rounded-2xl shadow-2xl z-50 flex flex-col border-4 border-[#1C2B78]" role="dialog" aria-label="Embassy Assistant Chat" aria-modal="true">
+          <header className="bg-[#1C2B78] text-white p-3 sm:p-4 rounded-t-xl flex items-center justify-between flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-orange-500 via-white to-green-500 rounded-full flex items-center justify-center flex-shrink-0" role="img" aria-label="Embassy bot avatar">
+                <span className="text-base sm:text-xl" aria-hidden="true">🤖</span>
               </div>
-              <div>
-                <h2 className="font-bold text-lg">Embassy Assistant</h2>
-                <p className="text-xs text-blue-200">Indian Embassy, Mexico City</p>
+              <div className="min-w-0">
+                <h2 className="font-bold text-sm sm:text-lg truncate">Embassy Assistant</h2>
+                <p className="text-[10px] sm:text-xs text-blue-200 truncate">Indian Embassy, Mexico City</p>
               </div>
             </div>
-            <button onClick={handleToggle} className="hover:bg-white/20 rounded-full p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-white" aria-label="Close chat">
-              <X size={20} aria-hidden="true" />
+            <button onClick={handleToggle} className="hover:bg-white/20 rounded-full p-1.5 sm:p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-white flex-shrink-0" aria-label="Close chat">
+              <X size={18} className="sm:w-5 sm:h-5" aria-hidden="true" />
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gradient-to-br from-blue-50 to-indigo-50" role="log" aria-live="polite" aria-atomic="false">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 bg-gradient-to-br from-blue-50 to-indigo-50" role="log" aria-live="polite" aria-atomic="false">
             {messages.map((msg) => (
               <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${msg.type === 'user' ? 'bg-[#1C2B78] text-white' : 'bg-white text-gray-800 shadow-md'}`}>
-                  <p className="text-sm leading-relaxed">{msg.text}</p>
+                <div className={`max-w-[85%] sm:max-w-[80%] rounded-2xl px-3 sm:px-4 py-2 sm:py-3 ${msg.type === 'user' ? 'bg-[#1C2B78] text-white' : 'bg-white text-gray-800 shadow-md'}`}>
+                  <p className="text-xs sm:text-sm leading-relaxed break-words">{msg.text}</p>
                 </div>
               </div>
             ))}
-
+            
             {messages.length === 1 && (
-              <nav className="space-y-3 mt-6" aria-label="Quick service options">
+              <nav className="space-y-2 sm:space-y-3 mt-4 sm:mt-6" aria-label="Quick service options">
                 {quickOptions.map((option) => (
-                  <button key={option.id} onClick={() => handleQuickOption(option)} className="w-full bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 text-left group focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label={`Select ${option.label}`}>
-                    <div className="flex items-center justify-between">
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 mb-1 text-sm">{option.label}</h3>
-                        <p className="text-xs text-gray-500 leading-relaxed">{option.description}</p>
+                  <button key={option.id} onClick={() => handleQuickOption(option)} className="w-full bg-white rounded-xl p-3 sm:p-4 shadow-md hover:shadow-lg active:scale-98 transition-all duration-300 text-left group focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label={`Select ${option.label}`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-gray-800 mb-1 text-xs sm:text-sm truncate">{option.label}</h3>
+                        <p className="text-[10px] sm:text-xs text-gray-500 leading-relaxed line-clamp-2">{option.description}</p>
                       </div>
-                      <ArrowRight size={18} className="text-gray-400 group-hover:text-[#1C2B78] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                      <ArrowRight size={16} className="text-gray-400 group-hover:text-[#1C2B78] group-hover:translate-x-1 transition-all flex-shrink-0 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />
                     </div>
                   </button>
                 ))}
@@ -289,18 +289,18 @@ const HomePage = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <footer className="p-4 border-t bg-white rounded-b-xl">
-            <div className="flex items-center gap-2">
+          <footer className="p-3 sm:p-4 border-t bg-white rounded-b-xl flex-shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <label htmlFor="chat-input" className="sr-only">Type your message</label>
-              <input ref={inputRef} id="chat-input" type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} placeholder="Ask me anything..." className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" aria-label="Chat message input" />
-              {/* <button type="button" className="p-3 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Attach image">
-                <Image size={20} aria-hidden="true" />
-              </button> */}
-              <button onClick={handleSend} type="button" className="bg-[#1C2B78] text-white p-3 rounded-full hover:bg-[#152056] transition-colors shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Send message">
-                <Send size={20} aria-hidden="true" />
+              <input ref={inputRef} id="chat-input" type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} placeholder="Ask me anything..." className="flex-1 px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm min-w-0" aria-label="Chat message input" />
+              <button type="button" className="p-2 sm:p-3 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 flex-shrink-0" aria-label="Attach image">
+                <Image size={18} className="sm:w-5 sm:h-5" aria-hidden="true" />
+              </button>
+              <button onClick={handleSend} type="button" className="bg-[#1C2B78] text-white p-2 sm:p-3 rounded-full hover:bg-[#152056] transition-colors shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500 flex-shrink-0" aria-label="Send message">
+                <Send size={18} className="sm:w-5 sm:h-5" aria-hidden="true" />
               </button>
             </div>
-            {/* <p className="text-center text-xs text-gray-500 mt-2">• Publications</p> */}
+            <p className="text-center text-[10px] sm:text-xs text-gray-500 mt-2">• Publications</p>
           </footer>
         </aside>
       )}
