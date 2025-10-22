@@ -116,7 +116,7 @@ useEffect(() => {
         <div className="px-4 md:px-6 py-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
-              <img src={theme==="light"?"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png":gov} alt="Indian Emblem" className="h-12 w-12 md:h-20 md:w-20" />
+              <img src={theme==="light"?"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png":gov} alt="Indian Emblem" className="h-12 w-12 object-contain md:h-20 md:w-20" />
               <div>
                 <div className="text-[var(--headerbgcolorreverse)] text-sm md:text-lg font-semibold" lang="hi">{t("embassyHindi")}</div>
                 <div className="text-[var(--headerbgcolorreverse)] text-xs md:text-base font-medium">{t("embassyEng")}</div>
