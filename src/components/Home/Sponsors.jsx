@@ -21,7 +21,7 @@ const Sponsors = () => {
 
   return (
     <div
-      className="flex justify-center items-center bg-white p-8 gap-8 flex-wrap"
+      className="flex justify-center items-center bg-[var(--headerbgcolor)] p-8 gap-8 flex-wrap"
       aria-label={t("sponsorsSectionLabel")}
     >
       {sponsorLogos.map((logo, index) => (

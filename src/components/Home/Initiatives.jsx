@@ -9,7 +9,7 @@ const InitiativeCard = ({ image, title, description, link }) => {
   const { t } = useLang(); // ✅ translation hook
   return (
     <article
-      className="w-72 bg-white shadow-[0px_4px_10px_rgba(0,0,0,0.05)] overflow-hidden"
+      className="w-72 bg-[var(--news-card-bg)] shadow-[0px_4px_10px_rgba(0,0,0,0.05)] overflow-hidden"
       role="region"
       aria-labelledby={`${title.replace(/\s+/g, "-").toLowerCase()}-title`}
     >
@@ -82,7 +82,7 @@ const Initiatives = () => {
 
   return (
     <section
-      className="w-full bg-white py-[50px]"
+      className="w-full bg-[var(--news-bg)] py-[50px]"
       aria-labelledby="initiatives-heading"
     >
       <div className="flex flex-col justify-center items-center">
