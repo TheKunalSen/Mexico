@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { useLang } from "../../context/LangContext";
+import { useTheme } from "../../hooks/useTheme";
+import gov from "../../assets/Home/gov.png";
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -26,10 +28,13 @@ export default function EmbassyHeader() {
   const firstMenuItemRef = useRef(null);
   const menuButtonRef = useRef(null);
   const langButtonRef = useRef(null);
-
+  const { theme, setTheme } = useTheme();
   useEffect(() => {
     document.documentElement.style.fontSize = `${fontSize}px`;
   }, [fontSize]);
+useEffect(() => {
+    setTheme(isDark ? "dark" : "light");
+}, [isDark])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "unset";
@@ -72,10 +77,10 @@ export default function EmbassyHeader() {
   const navItemsBottom = ["culture", "media", "tenders", "indmex", "imrc", "itec", "contact", "work"];
 
   return (
-    <header className="w-full" role="banner">
+    <header className="w-full " role="banner">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:bg-blue-600 focus:text-white focus:px-4 focus:py-2">{t("skipMain")}</a>
 
-      <div className="bg-[#002B5B] text-white px-4 md:px-6 py-2 flex items-center justify-between" style={{ fontSize: "0.75rem" }}>
+      <div className="bg-[#00428d] text-white px-4 md:px-6 py-2 flex items-center justify-between" style={{ fontSize: "0.75rem" }}>
         <div className="flex items-center gap-2 md:gap-6">
           <time dateTime="2025-09-26" className="hidden sm:inline">26 Sept 2025 | Fri</time>
           <div className="flex items-center gap-2">
@@ -107,15 +112,15 @@ export default function EmbassyHeader() {
         </div>
       </div>
 
-      <div className="bg-white shadow-sm">
+      <div className="bg-[var(--headerbgcolor)] shadow-sm">
         <div className="px-4 md:px-6 py-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" alt="Indian Emblem" className="h-12 w-12 md:h-20 md:w-20" />
+              <img src={theme==="light"?"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png":gov} alt="Indian Emblem" className="h-12 w-12 md:h-20 md:w-20" />
               <div>
-                <div className="text-[#002B5B] text-sm md:text-lg font-semibold" lang="hi">{t("embassyHindi")}</div>
-                <div className="text-[#002B5B] text-xs md:text-base font-medium">{t("embassyEng")}</div>
-                <div className="text-[#002B5B] text-xs md:text-sm font-medium hidden sm:block">{t("highComm")}</div>
+                <div className="text-[var(--headerbgcolorreverse)] text-sm md:text-lg font-semibold" lang="hi">{t("embassyHindi")}</div>
+                <div className="text-[var(--headerbgcolorreverse)] text-xs md:text-base font-medium">{t("embassyEng")}</div>
+                <div className="text-[var(--headerbgcolorreverse)] text-xs md:text-sm font-medium hidden sm:block">{t("highComm")}</div>
               </div>
             </div>
 
@@ -126,7 +131,7 @@ export default function EmbassyHeader() {
                 <ul className="flex flex-wrap items-center gap-6 text-sm justify-end">
                   {navItemsTop.map((item, i) => (
                     <li key={i}>
-                      <a href={`#${item}`} className={`focus:outline-none focus:ring-2 focus:ring-blue-600 rounded px-2 py-1 ${i === 0 ? "text-blue-600 font-medium" : "text-gray-700 hover:text-blue-600"}`} aria-current={i === 0 ? "page" : undefined}>{t(item)}</a>
+                      <a href={`#${item}`} className={`focus:outline-none focus:ring-2 focus:ring-blue-600 rounded px-2 py-1 ${i === 0 ? "text-blue-600 font-medium" : "text-[var(--headertextcolor)] hover:text-blue-600"}`} aria-current={i === 0 ? "page" : undefined}>{t(item)}</a>
                     </li>
                   ))}
                 </ul>
@@ -136,7 +141,7 @@ export default function EmbassyHeader() {
                 <ul className="flex flex-wrap items-center gap-6 text-sm justify-end">
                   {navItemsBottom.map((item, i) => (
                     <li key={i}>
-                      <a href={`#${item}`} className="text-gray-700 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded px-2 py-1">{t(item)}</a>
+                      <a href={`#${item}`} className="text-[var(--headertextcolor)] hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded px-2 py-1">{t(item)}</a>
                     </li>
                   ))}
                 </ul>
@@ -154,11 +159,11 @@ export default function EmbassyHeader() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Search size={20} className="text-gray-600" aria-hidden="true" />
+                  <Search size={20} className="text-[var(--headertextcolor)]" aria-hidden="true" />
                   <form className="relative" role="search" onSubmit={(e) => e.preventDefault()}>
                     <label htmlFor="desktop-search" className="sr-only">{t("search")}</label>
                     <input id="desktop-search" type="search" placeholder={t("search")} value={searchText} onChange={(e) => setSearchText(e.target.value)} className="w-96 pl-4 pr-12 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-                    <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#002B5B] text-white p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]" aria-label={t("searchButton")}><Send size={16} aria-hidden="true" /></button>
+                    <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-[var(--headerbgcolorreverse)] text-white p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]" aria-label={t("searchButton")}><Send size={16} color={theme==="light"?"White":"Black"} aria-hidden="true" /></button>
                   </form>
                 </div>
               </div>
@@ -170,7 +175,7 @@ export default function EmbassyHeader() {
               <label htmlFor="mobile-search" className="sr-only">{t("searchMobile")}</label>
               <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600 pointer-events-none" aria-hidden="true" />
               <input id="mobile-search" type="search" placeholder={t("searchMobile")} value={searchText} onChange={(e) => setSearchText(e.target.value)} className="w-full pl-10 pr-12 py-2.5 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#002B5B] text-white p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]" aria-label={t("searchButton")}><Send size={16} aria-hidden="true" /></button>
+              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-[var(--headerbgcolorreverse)] text-white p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]" aria-label={t("searchButton")}><Send size={16} aria-hidden="true" /></button>
             </div>
           </form>
         </div>
@@ -179,7 +184,7 @@ export default function EmbassyHeader() {
       {menuOpen && (
         <>
           <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setMenuOpen(false)} aria-hidden="true"></div>
-          <aside ref={menuRef} className="fixed top-0 right-0 h-full w-80 bg-[#002B5B] shadow-2xl z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label={t("menu")}>
+          <aside ref={menuRef} className="fixed top-0 right-0 h-full w-80 bg-[var(--headerbgcolorreverse)] shadow-2xl z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label={t("menu")}>
             <div className="p-6">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-white text-xl font-semibold">{t("menu")}</h2>

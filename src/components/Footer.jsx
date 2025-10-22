@@ -20,7 +20,7 @@ const Footer = () => {
       role="contentinfo"
       aria-label={t("footerAriaLabel")}
     >
-      <div className="flex pt-[200px] pb-[50px] w-[90%] bg-white rounded-[40px] shadow-[0_20px_30px_#4976E766] relative justify-center items-center px-[70px]">
+      <div className="flex pt-[200px] pb-[50px] w-[90%] bg-[var(--footerbgcolor)] rounded-[40px] shadow-[0_20px_30px_#4976E766] relative justify-center items-center px-[70px]">
         {/* Newsletter Section */}
         <section
           className="flex md:w-[65%] xl:w-[65%] bg-[#1C2B78] rounded-[24px] w-[90%] absolute md:top-[-60%]  xl:top-[-60%] top-[-30%] py-16"
@@ -73,13 +73,13 @@ const Footer = () => {
                   <img src={gov} alt={t("govAlt")} />
                 </div>
                 <div className="flex flex-col">
-                  <p className="text-[#1C2B78] text-[18px] font-[500]">{t("embassyHindi")}</p>
-                  <p className="text-[#1C2B78] text-[18px] font-[400]">{t("embassyEng")}</p>
-                  <p className="text-[#1C2B78] text-[18px] font-[500]">{t("highComm")}</p>
+                  <p className="text-[var(--headerbgcolorreverse)] text-[18px] font-[500]">{t("embassyHindi")}</p>
+                  <p className="text-[var(--headerbgcolorreverse)] text-[18px] font-[400]">{t("embassyEng")}</p>
+                  <p className="text-[var(--headerbgcolorreverse)] text-[18px] font-[500]">{t("highComm")}</p>
                 </div>
               </div>
 
-              <div className="flex flex-col text-[#595656] text-[14px] font-[300] items-start justify-start">
+              <div className="flex flex-col text-[var(--headertextcolor)] text-[14px] font-[300] items-start justify-start">
                 <p>{t("workingHours")}</p>
                 <p>{t("telephone")}</p>
               </div>
@@ -100,8 +100,8 @@ const Footer = () => {
 
             {/* Useful Links */}
             <div className="c2 flex flex-col gap-4" aria-label={t("usefulLinksAria")}>
-              <div className="text-[#000000] text-[16px] font-[700]">{t("linksTitle")}</div>
-              <div className="flex flex-col gap-2 text-[#3A3A3A] text-[14px] font-[400]">
+              <div className="text-[var(--headertextcolor)] text-[16px] font-[700]">{t("linksTitle")}</div>
+              <div className="flex flex-col gap-2 text-[var(--greytext)] text-[14px] font-[400]">
                 <a href="">{t("linkHome")}</a>
                 <a href="">{t("linkVisa")}</a>
                 <a href="">{t("linkAnnouncements")}</a>
@@ -111,8 +111,8 @@ const Footer = () => {
 
             {/* Location */}
             <div className="c3 flex flex-col gap-4" aria-label={t("locationAria")}>
-              <div className="text-[#000000] text-[16px] font-[700]">{t("locationTitle")}</div>
-              <div className="flex flex-col gap-2 text-[#3A3A3A] text-[14px] font-[400]">
+              <div className="text-[var(--headertextcolor)] text-[16px] font-[700]">{t("locationTitle")}</div>
+              <div className="flex flex-col gap-2 text-[var(--greytext)] text-[14px] font-[400]">
                 <a href="">{t("addressLine1")}</a>
                 <a href="">{t("addressLine2")}</a>
                 <a href="">{t("addressLine3")}</a>
@@ -121,8 +121,8 @@ const Footer = () => {
 
             {/* Contact */}
             <div className="c4 flex flex-col gap-4" aria-label={t("contactAria")}>
-              <div className="text-[#000000] text-[16px] font-[700]">{t("contactTitle")}</div>
-              <div className="flex flex-col gap-2 text-[#3A3A3A] text-[14px] font-[400]">
+              <div className="text-[var(--headertextcolor)] text-[16px] font-[700]">{t("contactTitle")}</div>
+              <div className="flex flex-col gap-2 text-[var(--greytext)] text-[14px] font-[400]">
                 <a href="" className="flex items-center justify-start gap-2">
                   <img src={phone} alt="" />
                   <p>{t("contactPhone")}</p>
@@ -137,9 +137,9 @@ const Footer = () => {
 
           {/* Bottom Bar */}
           <div className="flex gap-4 md:flex-row xl:flex-row flex-col w-full justify-between items-center pt-[30px] mt-[30px] border-t-[1px] border-[#DFDFDF]">
-            <div className="text-[#3A3A3A] text-[14px] font-[300]">{t("footerCopyright")}</div>
+            <div className="text-[var(--headertextcolor)] text-[14px] font-[300]">{t("footerCopyright")}</div>
 
-            <div className="flex md:flex-row xl:flex-row flex-col justify-center items-center gap-4 text-[#3A3A3A] text-[14px] font-[500]">
+            <div className="flex md:flex-row xl:flex-row flex-col justify-center items-center gap-4 text-[var(--headertextcolor)] text-[14px] font-[500]">
               <a href="">{t("privacyPolicy")}</a>
               <a href="">{t("terms")}</a>
               <a href="">{t("legal")}</a>

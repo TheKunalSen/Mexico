@@ -23,15 +23,20 @@
 
 :root{
   --bgcolor: #ffffff;
+  --headerbgcolor: #ffffff;
+  --headertextcolor: #1C2B78;
   --textcolor: black;
+  --pressrelease:white;
   --mainheadingtext: #1C2B78;
   --secondaryheadingtext: #008BF9;
+  --headerbgcolorreverse: #1C2B78;
   --greytext: #666666;
   --welcomebg: #1C2B781A;
   --descriptiontext: #1F1F1F;
   --cardbtn-indian: #166DDB;
   --cardbtn-mexican: #1D2C6A;
   --cardbtn-business: #0F2B63;
+  --footerbgcolor: #ffffff;
   
   /* News page colors */
   --news-bg: #EFF6FF;
@@ -63,9 +68,13 @@
 
 /* dark mode variables override */
 .dark {
-  --bgcolor: #00026d;
+  --bgcolor: #002B5B;
   --textcolor: white;
-  --mainheadingtext: #4A5FC1;
+  --headerbgcolorreverse: #FFFFFF;
+  --headerbgcolor: #002B5B;
+  --headertextcolor: #FFFFFF;
+  --pressrelease: #005eca;
+  --mainheadingtext: #607bf1;
   --secondaryheadingtext: #00A8FF;
   --greytext: #AAAAAA;
   --welcomebg: #FFFFFF1A;
@@ -73,6 +82,7 @@
   --cardbtn-indian: #2E7FE8;
   --cardbtn-mexican: #3A4D8F;
   --cardbtn-business: #1E4080;
+  --footerbgcolor: #174b94;
   
   /* News page dark mode colors */
   --news-bg: #00026d;

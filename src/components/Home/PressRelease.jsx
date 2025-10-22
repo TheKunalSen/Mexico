@@ -70,7 +70,7 @@ const PressRelease = () => {
 
   return (
     <section
-      className="bg-[#E8F4FF] py-[200px] flex flex-col items-center justify-center w-full"
+      className="bg-[var(--headerbgcolor)] py-[200px] flex flex-col items-center justify-center w-full"
       aria-labelledby="press-release-heading"
       aria-describedby="press-release-subtitle"
     >
@@ -92,17 +92,17 @@ const PressRelease = () => {
 
       {/* Scrollable Card */}
       <div
-        className="overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.1)] rounded-[25px] p-12 bg-white md:w-[70%]"
+        className="overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.1)] rounded-[25px] p-12 bg-[var(--pressrelease)] md:w-[70%]"
         role="region"
         aria-label={t("pressListLabel")}
       >
         <div
-          className="w-[100%] md:w-[100%] bg-white overflow-y-auto max-h-[400px] scrollbar-hide"
+          className="w-[100%] md:w-[100%] bg-[var(--pressrelease)] overflow-y-auto max-h-[400px] scrollbar-hide"
           role="list"
           tabIndex={0}
           aria-label={t("scrollablePressList")}
         >
-          <ul className="space-y-4 text-gray-700 text-sm leading-relaxed">
+          <ul className="space-y-4 text-[var(--headerbgcolorreverse)] text-sm leading-relaxed">
             {releases.map((item, index) => (
               <li
                 key={index}
@@ -116,7 +116,7 @@ const PressRelease = () => {
                   }${item.new ? `, ${t("markedNew")}` : ""}`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-[#595656] text-[15px] font-[600]">
+                    <span className="text-[var(--headerbgcolorreverse)] text-[15px] font-[600]">
                       {item.title}
                     </span>
                     {item.pdf && <img src={pdf} alt="PDF" />}
