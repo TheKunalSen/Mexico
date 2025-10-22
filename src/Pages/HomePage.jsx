@@ -2,6 +2,7 @@ import Footer from "../components/Footer";
 import AccordionSections from "../components/Home/AccordionSections";
 import Ambassador from "../components/Home/Ambassador";
 import EmbassyHeader from "../components/Home/EmbassyHeader";
+import EmbassySocialMedia from "../components/Home/EmbassySocialMedia";
 import EventsGallery from "../components/Home/EventsGallery";
 import Initiatives from "../components/Home/Initiatives";
 import News from "../components/Home/News";
@@ -124,6 +125,9 @@ const { theme } = useTheme();
         </div>
         <div ref={refs.press} className="press-release w-full">
           <PressRelease />
+        </div>
+        <div ref={refs.social} className="press-release w-full">
+          <EmbassySocialMedia />
         </div>
         <div ref={refs.sponsors} className="sponsors w-full">
           <Sponsors />
