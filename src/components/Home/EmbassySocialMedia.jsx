@@ -9,7 +9,7 @@ const EmbassySocialMedia = () => {
   ];
 
   const socialLinks = [
-    { platform: 'instagram', url: 'https://www.instagram.com/embassyofindia_dummy', label: 'Follow Embassy of India on Instagram', icon: Instagram, gradient: 'from-purple-600 to-pink-600' },
+    { platform: 'instagram', url: 'https://www.instagram.com/embassyofindia_dummy', label: 'Follow Embassy of India on Instagram', icon: Instagram, gradient: 'from-orange-600 to-pink-600' },
     { platform: 'facebook', url: 'https://www.facebook.com/embassyofindia_dummy', label: 'Follow Embassy of India on Facebook', icon: Facebook, gradient: 'bg-blue-600' },
     { platform: 'twitter', url: 'https://www.twitter.com/embassyofindia_dummy', label: 'Follow Embassy of India on Twitter', icon: Twitter, gradient: 'bg-sky-500' }
   ];
