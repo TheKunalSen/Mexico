@@ -18,14 +18,6 @@ export default function EventsGallery() {
         <section aria-label={t('eventsGalleryTitle')}>
           <AccordionSections />
         </section>
-
-        <div className="fixed bottom-8 right-8" role="img" aria-label={t('indianFlag')}>
-          <div className="bg-white rounded-full p-4 shadow-lg">
-            <div className="w-12 h-12 bg-gradient-to-br from-orange-500 via-white to-green-500 rounded-full flex items-center justify-center">
-              <span className="text-2xl" aria-hidden="true">🇮🇳</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );

@@ -12,14 +12,23 @@ import Sponsors from "../components/Home/Sponsors";
 import Welcome from "../components/Home/Welcome";
 import { useTheme } from "../hooks/useTheme";
 import React, { useEffect, useRef, useState } from "react";
+import img from "../assets/bot.png";
 // import '../index.css';
 import SpeechRecognition, {
   useSpeechRecognition,
 } from "react-speech-recognition";
+import { useLang } from "../context/LangContext";
+import { X, Send, Image, ArrowRight } from 'lucide-react';
 
 const HomePage = () => {
-const { theme } = useTheme();
+  const { t } = useLang();
+  const { theme } = useTheme();
   const [timeoutId, setTimeoutId] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([{ id: 1, type: 'bot', text: "Hi! I'm here to help with visas, passports, and consular services." }]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
 
   const refs = {
     header: useRef(null),
@@ -45,10 +54,10 @@ const { theme } = useTheme();
     { keys: ["hero", "carousel", "main"], ref: refs.hero, message: "Now showing the hero section" },
     { keys: ["welcome"], ref: refs.welcome, message: "Now showing the welcome section" },
     { keys: ["news"], ref: refs.news, message: "Now showing the news section" },
-    { keys: ["events","event"], ref: refs.events, message: "Now showing the events gallery" },
-    { keys: ["initiatives","initiative"], ref: refs.initiatives, message: "Now showing the initiatives section" },
+    { keys: ["events", "event"], ref: refs.events, message: "Now showing the events gallery" },
+    { keys: ["initiatives", "initiative"], ref: refs.initiatives, message: "Now showing the initiatives section" },
     { keys: ["press", "release"], ref: refs.press, message: "Now showing the press release section" },
-    { keys: ["sponsors","sponsor"], ref: refs.sponsors, message: "Now showing the sponsors section" },
+    { keys: ["sponsors", "sponsor"], ref: refs.sponsors, message: "Now showing the sponsors section" },
     { keys: ["footer", "bottom"], ref: refs.footer, message: "Now showing the footer section" },
   ];
 
@@ -99,8 +108,87 @@ const { theme } = useTheme();
     if (timeoutId) clearTimeout(timeoutId);
     SpeechRecognition.stopListening();
   };
+
+  const quickOptions = [
+    { id: 1, label: 'Passport & OCI', description: 'Get guidance on passport renewal, OCI cards, and required documents.' },
+    { id: 2, label: 'Visa & Travel', description: 'Find visa types, application steps, and travel requirements to India.' },
+    { id: 3, label: 'Consular Services', description: 'Learn about attestation, registration, and other citizen services.' },
+    { id: 4, label: 'Emergencies & Alerts', description: 'Quick access to emergency contacts and urgent embassy advisories.' }
+  ];
+
+  const botResponses = { 'passport': 'For passport services, you can apply for new passports, renewals, or re-issue. Required documents include your current passport, photographs, and proof of address. Visit our consular section for detailed requirements.', 'visa': 'India offers various visa types including tourist, business, medical, and e-visa. Processing time varies by type. Please visit our visa section or the Indian government\'s e-visa portal for specific requirements.', 'oci': 'Overseas Citizenship of India (OCI) is available for foreign citizens of Indian origin. You\'ll need proof of Indian origin, current citizenship documents, and photographs. OCI provides lifelong visa-free travel to India.', 'emergency': 'For emergencies, contact our 24/7 helpline at +52-XXX-XXX-XXXX. For immediate assistance with lost passports, accidents, or legal issues, visit the embassy during working hours or call our emergency number.', 'attestation': 'Document attestation services are available for educational certificates, commercial documents, and personal documents. Please bring original documents and photocopies. Processing typically takes 3-5 business days.', 'default': 'Thank you for your question. For specific inquiries, please select from the quick options above or contact our consular section directly. Our staff is available Monday-Friday, 9:00 AM - 5:00 PM.' };
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isOpen]);
+
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+
+    const userMessage = { id: Date.now(), type: 'user', text: input };
+    setMessages(prev => [...prev, userMessage]);
+
+    setTimeout(() => {
+      const lowerInput = input.toLowerCase();
+      let response = botResponses.default;
+
+      for (const [key, value] of Object.entries(botResponses)) {
+        if (lowerInput.includes(key)) {
+          response = value;
+          break;
+        }
+      }
+
+      const botMessage = { id: Date.now() + 1, type: 'bot', text: response };
+      setMessages(prev => [...prev, botMessage]);
+    }, 800);
+
+    setInput('');
+  };
+
+  const handleQuickOption = (option) => {
+    const userMessage = { id: Date.now(), type: 'user', text: option.label };
+    setMessages(prev => [...prev, userMessage]);
+
+    setTimeout(() => {
+      const botMessage = { id: Date.now() + 1, type: 'bot', text: option.description };
+      setMessages(prev => [...prev, botMessage]);
+    }, 600);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+    if (e.key === 'Escape' && isOpen) {
+      setIsOpen(false);
+    }
+  };
+
+
+
   return (
     <div className="text-[var(--textcolor)] bg-[var(--bgcolor)] relative">
+      <button onClick={handleToggle} className="fixed bottom-8 right-8 z-50 bg-[#1C2B78] rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-blue-300" aria-label={isOpen ? 'Close Embassy Assistant' : 'Open Embassy Assistant'} aria-expanded={isOpen}>
+        <div className="w-12 h-12 bg-gradient-to-br from-orange-500 via-white to-green-500 rounded-full flex items-center justify-center">
+          <span className="text-2xl font-bold text-blue-900" aria-hidden="true">🤖</span>
+        </div>
+      </button>
       <div className="flex flex-col w-full justify-center align-middle items-center">
         <div ref={refs.header} className="header w-full">
           <EmbassyHeader />
@@ -141,10 +229,9 @@ const { theme } = useTheme();
         <button
           onClick={() => (listening ? stopListening() : startListening())}
           className={`px-4 py-2 rounded-full shadow-lg text-white font-medium transition-all 
-            ${
-              listening
-                ? "bg-red-600 animate-pulse"
-                : "bg-blue-600 hover:bg-blue-700"
+            ${listening
+              ? "bg-red-600 animate-pulse"
+              : "bg-blue-600 hover:bg-blue-700"
             }`}
         >
           🎙️ {listening ? "Listening..." : "Speak to Navigate"}
@@ -156,6 +243,70 @@ const { theme } = useTheme();
           </p>
         )}
       </div>
+
+
+      {isOpen && (
+        <aside className="fixed bottom-24 right-8 w-96 h-[600px] bg-white rounded-2xl shadow-2xl z-50 flex flex-col border-4 border-[#1C2B78]" role="dialog" aria-label="Embassy Assistant Chat" aria-modal="true">
+          <header className="bg-[#1C2B78] text-white p-4 rounded-t-xl flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 via-white to-green-500 rounded-full flex items-center justify-center" role="img" aria-label="Embassy bot avatar">
+                <span className="text-xl" aria-hidden="true">🤖</span>
+              </div>
+              <div>
+                <h2 className="font-bold text-lg">Embassy Assistant</h2>
+                <p className="text-xs text-blue-200">Indian Embassy, Mexico City</p>
+              </div>
+            </div>
+            <button onClick={handleToggle} className="hover:bg-white/20 rounded-full p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-white" aria-label="Close chat">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </header>
+
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gradient-to-br from-blue-50 to-indigo-50" role="log" aria-live="polite" aria-atomic="false">
+            {messages.map((msg) => (
+              <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${msg.type === 'user' ? 'bg-[#1C2B78] text-white' : 'bg-white text-gray-800 shadow-md'}`}>
+                  <p className="text-sm leading-relaxed">{msg.text}</p>
+                </div>
+              </div>
+            ))}
+
+            {messages.length === 1 && (
+              <nav className="space-y-3 mt-6" aria-label="Quick service options">
+                {quickOptions.map((option) => (
+                  <button key={option.id} onClick={() => handleQuickOption(option)} className="w-full bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 text-left group focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label={`Select ${option.label}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-800 mb-1 text-sm">{option.label}</h3>
+                        <p className="text-xs text-gray-500 leading-relaxed">{option.description}</p>
+                      </div>
+                      <ArrowRight size={18} className="text-gray-400 group-hover:text-[#1C2B78] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                    </div>
+                  </button>
+                ))}
+              </nav>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <footer className="p-4 border-t bg-white rounded-b-xl">
+            <div className="flex items-center gap-2">
+              <label htmlFor="chat-input" className="sr-only">Type your message</label>
+              <input ref={inputRef} id="chat-input" type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} placeholder="Ask me anything..." className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" aria-label="Chat message input" />
+              {/* <button type="button" className="p-3 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Attach image">
+                <Image size={20} aria-hidden="true" />
+              </button> */}
+              <button onClick={handleSend} type="button" className="bg-[#1C2B78] text-white p-3 rounded-full hover:bg-[#152056] transition-colors shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Send message">
+                <Send size={20} aria-hidden="true" />
+              </button>
+            </div>
+            {/* <p className="text-center text-xs text-gray-500 mt-2">• Publications</p> */}
+          </footer>
+        </aside>
+      )}
+
+      {isOpen && <div onClick={handleToggle} className="fixed inset-0 bg-black/20 z-40" aria-hidden="true" />}
+
     </div>
   );
 };
