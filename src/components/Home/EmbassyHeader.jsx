@@ -94,7 +94,7 @@ useEffect(() => {
         </div>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <a href="#screen-reader" className="hover:underline hidden lg:inline focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B] rounded">{t("skipMain")}</a>
+          <a href="#ambassador" className="hover:underline hidden lg:inline focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B] rounded">{t("skipMain")}</a>
           <span className="text-gray-400 hidden lg:inline" aria-hidden="true">|</span>
 
           <div className="flex items-center gap-1 md:gap-2" role="group" aria-label={t("textSize")}>

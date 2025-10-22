@@ -202,7 +202,7 @@ const HomePage = () => {
         <div ref={refs.news} className="news w-full">
           <News />
         </div>
-        <div ref={refs.news} className="ambassador w-full">
+        <div ref={refs.ambassador} className="ambassador w-full" id="ambassador">
           <Ambassador />
         </div>
         <div ref={refs.events} className="events-gallery w-full">
