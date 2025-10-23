@@ -2,6 +2,7 @@ import React from "react";
 import makein from "../../assets/Home/makein.png";
 import Ellipse1217 from "../../assets/Home/Ellipse1217.png";
 import Ellipse1218 from "../../assets/Home/Ellipse1218.png";
+import ellip from "../../assets/Home/ellip.png";
 import { useLang } from "../../context/LangContext"; // ✅ Import LangContext
 
 // ✅ Initiative Card (unchanged layout)
@@ -73,7 +74,7 @@ const Initiatives = () => {
       link: "/home/makein.png",
     },
     {
-      image: Ellipse1217,
+      image: ellip,
       title: t("upTradeShowTitle"),
       description: t("upTradeShowDescription"),
       link: "/home/makein.png",
@@ -82,7 +83,7 @@ const Initiatives = () => {
 
   return (
     <section
-      className="w-full bg-[var(--news-bg)] py-[50px]"
+      className="w-full bg-[var(--ini_bg)] py-[50px]"
       aria-labelledby="initiatives-heading"
     >
       <div className="flex flex-col justify-center items-center">

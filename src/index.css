@@ -43,6 +43,8 @@ html {
   
   /* News page colors */
   --news-bg: #EFF6FF;
+  --ini_bg:#ffffff;
+  --press_bg: #EDF7FE;
   --news-spotlight-header: #1E3A8A;
   --news-spotlight-text: #1F2937;
   --news-important-header: #3B82F6;
@@ -75,6 +77,7 @@ html {
   --textcolor: white;
   --headerbgcolorreverse: #FFFFFF;
   --headerbgcolor: #002B5B;
+  --press_bg: #002B5B;
   --headertextcolor: #FFFFFF;
   --pressrelease: #005eca;
   --headtextblue: #e7e7ff;;
@@ -90,6 +93,7 @@ html {
   
   /* News page dark mode colors */
   --news-bg: #00026d;
+    --ini_bg:#00026d;
   --news-spotlight-header: #2A4A9A;
   --news-spotlight-text: #E5E7EB;
   --news-important-header: #4A90E2;

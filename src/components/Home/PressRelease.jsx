@@ -70,7 +70,7 @@ const PressRelease = () => {
 
   return (
     <section
-      className="bg-[var(--headerbgcolor)] py-[200px] flex flex-col items-center justify-center w-full"
+      className="bg-[var(--press_bg)] py-[200px] flex flex-col items-center justify-center w-full"
       aria-labelledby="press-release-heading"
       aria-describedby="press-release-subtitle"
     >
