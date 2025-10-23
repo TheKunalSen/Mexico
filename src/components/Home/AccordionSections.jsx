@@ -15,11 +15,11 @@ export default function AccordionSections() {
     { label: 'Label', titleKey: 'viksitBharat', title: t('viksitBharat'), date: '28.09.2025', subtitle: 'Sed ut perspiciatis unde omnis iste natus error sit', description: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore.', buttonText: t('callToAction') }
   ];
 
-  useEffect(() => {
-    if (sectionRefs.current[expanded]) {
-      sectionRefs.current[expanded].focus();
-    }
-  }, [expanded]);
+  // useEffect(() => {
+  //   if (sectionRefs.current[expanded]) {
+  //     sectionRefs.current[expanded].focus();
+  //   }
+  // }, [expanded]);
 
   const handleClick = (idx) => { 
     setPrevExpanded(expanded); 
